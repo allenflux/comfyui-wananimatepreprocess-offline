@@ -1,4 +1,4 @@
-# ComfyUI-WanAnimatePreprocess · 接线图册
+# WanAnimatePreprocess · 接线图册
 
 [返回节点索引](../readme.md#catalog)
 
@@ -16,15 +16,7 @@
 
 工作流标识 `DrawViTPose`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["Draw ViT Pose"]
-    A["pose_data · POSEDATA<br/>width · INT<br/>height · INT<br/>retarget_padding · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["pose_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Draw ViT Pose · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `OnnxDetectionModelLoader`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["ONNX Detection Model Loader"]
-    A["vitpose_model · COMBO<br/>yolo_model · COMBO<br/>onnx_device · COMBO"] -->|必填| N
-    N -->|输出| Z["model · POSEMODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ONNX Detection Model Loader · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,17 +50,7 @@ flowchart LR
 
 工作流标识 `PoseAndFaceDetection`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["Pose and Face Detection"]
-    A["model · POSEMODEL<br/>images · IMAGE<br/>width · INT<br/>height · INT"] -->|必填| N
-    B["retarget_image · IMAGE<br/>face_padding · INT"] -->|可选| N
-    N -->|输出| Z["pose_data · POSEDATA<br/>face_images · IMAGE<br/>key_frame_body_points · STRING<br/>bboxes · BBOX<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pose and Face Detection · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,17 +72,7 @@ flowchart LR
 
 工作流标识 `PoseDetectionOneToAllAnimation`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["Pose Detection OneToAll Animation"]
-    A["model · POSEMODEL<br/>images · IMAGE<br/>width · INT<br/>height · INT<br/>另有 3 项"] -->|必填| N
-    B["ref_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["pose_images · IMAGE<br/>ref_pose_image · IMAGE<br/>ref_image · IMAGE<br/>ref_mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pose Detection OneToAll Animation · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -131,15 +95,7 @@ flowchart LR
 
 工作流标识 `PoseRetargetPromptHelper`　·　菜单 `WanAnimatePreprocess`
 
-```mermaid
-flowchart LR
-    N["Pose Retarget Prompt Helper"]
-    A["pose_data · POSEDATA"] -->|必填| N
-    N -->|输出| Z["prompt · STRING<br/>retarget_prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pose Retarget Prompt Helper · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
